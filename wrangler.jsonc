@@ -1,0 +1,57 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "siddesk",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Daily clean-up of rate-limit rows and old spam.
+  "triggers": { "crons": ["17 3 * * *"] },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "siddesk",
+      // Replace with the id `wrangler d1 create siddesk` prints before deploying.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Workers AI free tier. Used to read a business's website into a profile and to answer
+  // questions from that profile. SidDesk still works without it (it falls back to rules).
+  "ai": { "binding": "AI" },
+  "vars": {
+    // "auto" uses Workers AI if the binding works, then Gemini if GEMINI_API_KEY is set, else rules only.
+    // Other values: "workers-ai", "gemini", "none".
+    "AI_PROVIDER": "auto",
+    "WORKERS_AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "PUBLIC_NAME": "SidDesk"
+  },
+  "env": {
+    // Local development (`npm run dev`): no Workers AI binding, because that binding always
+    // needs a Cloudflare login. Set GEMINI_API_KEY in .dev.vars to try AI locally.
+    "dev": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "siddesk",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "vars": {
+        "AI_PROVIDER": "auto",
+        "WORKERS_AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fast",
+        "GEMINI_MODEL": "gemini-2.5-flash",
+        "PUBLIC_NAME": "SidDesk"
+      }
+    }
+  }
+  // Secrets (set with `wrangler secret put NAME`, never in this file):
+  //   HASH_SALT            random string used to hash visitor IPs for rate limits
+  //   GEMINI_API_KEY       optional, free key from Google AI Studio
+  //   RESEND_API_KEY       optional, sends owners an email when a request arrives
+  //   MAIL_FROM            optional, the sender address for those emails
+  //   TURNSTILE_SITE_KEY   optional, Cloudflare Turnstile keys for the sign-up and request forms
+  //   TURNSTILE_SECRET_KEY
+}

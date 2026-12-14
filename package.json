@@ -1,0 +1,23 @@
+{
+  "name": "siddesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A front desk for AI agents: turn a small-business website into something AI assistants can book, quote and ask through.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env dev",
+    "db:migrate:local": "wrangler d1 migrations apply siddesk --local --env dev",
+    "db:migrate:remote": "wrangler d1 migrations apply siddesk --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "wrangler": "^4.50.0"
+  }
+}

@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+HASH_SALT=change-me-to-a-long-random-string
+# Lets the local server read the demo site at http://localhost:8787/demo/...
+ALLOW_LOCAL_FETCH=1
+# Local dev has no Workers AI binding (it needs a Cloudflare login). Add GEMINI_API_KEY to try AI.
+# AI_PROVIDER=none
+# GEMINI_API_KEY=
+# RESEND_API_KEY=
+# MAIL_FROM=

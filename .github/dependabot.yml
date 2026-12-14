@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # wrangler and workers-types release often: one pull request a week for minor and patch updates.
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
